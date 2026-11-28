@@ -1,6 +1,27 @@
-# FastAPI Customer Support Ticketing System (Dockerized)
+# Customer Support Ticketing API (FastAPI)
 
-This project is a **Support Ticketing System** built using **FastAPI** and **PostgreSQL**, fully containerized with **Docker Compose**. It includes database migrations using Alembic.
+A REST API for customer support tickets with **role-based access** and **email notifications**. Built with **FastAPI**, **SQLAlchemy**, **PostgreSQL** and **Alembic**, fully containerized with Docker Compose.
+
+## Features
+
+- Register and log in with JWT tokens; each user is a `user` or an `admin`
+- Customers open tickets and look up their own by email
+- Admins list and filter every ticket and update its status
+- Customers get an **email** when their ticket's status changes
+- Database migrations with Alembic; interactive docs with Swagger
+
+## Endpoints
+
+| Method | Path | Access | Purpose |
+| --- | --- | --- | --- |
+| `POST` | `/register` | public | Create a user (`user` or `admin`) |
+| `POST` | `/login` | public | Get a JWT token |
+| `POST` | `/tickets` | public | Open a ticket |
+| `GET` | `/tickets/{ticket_id}` | public | View one ticket |
+| `GET` | `/tickets/user/{email}` | public | Tickets for one customer |
+| `GET` | `/tickets` | admin | List all tickets |
+| `PATCH` | `/tickets/{ticket_id}` | admin | Update status (emails the customer) |
+| `GET` | `/filtered_tickets` | admin | Filter tickets |
 
 ## Prerequisites
 
@@ -114,8 +135,9 @@ docker compose down -v
   ```
   Then, re-run migrations.
 
-## finally
+## Try it
 
-Register two users with role admin and user and check the difference 
-Regular User: Can only see their own tickets.
-Admin User: Can see and update status for all tickets.
+Register two users, one with role `admin` and one with role `user`, and compare:
+
+- **User:** can only see their own tickets.
+- **Admin:** can see all tickets and update their status.
